@@ -1,0 +1,374 @@
+{
+  "info": {
+    "model provider": "deepseek",
+    "answers to questions": "llm",
+    "graded by a model": true,
+    "runs per scenario": 2,
+    "memory kept between runs": true,
+    "early-stop nudges": "on",
+    "time budget per request (s)": 270.0,
+    "research limit per task": 14,
+    "lead may hand in after (share of budget)": 0.5,
+    "wall time (s)": 706
+  },
+  "summary": {
+    "overall": {
+      "requests": 4,
+      "completed": 4,
+      "completion_rate": 1.0,
+      "subtasks": 5,
+      "subtasks_done": 4,
+      "subtask_completion_rate": 0.8,
+      "duration_s": {
+        "mean": 173.64,
+        "median": 175.36,
+        "max": 221.8
+      },
+      "hitl_questions": 4,
+      "judged": 4,
+      "judged_passed": 4,
+      "judged_pass_rate": 1.0,
+      "mean_score": 8.25
+    },
+    "failure_modes": {},
+    "by_scenario": {
+      "scenario_1_software_engineering 2": {
+        "requests": 4,
+        "completed": 4,
+        "completion_rate": 1.0,
+        "subtasks": 5,
+        "subtasks_done": 4,
+        "subtask_completion_rate": 0.8,
+        "duration_s": {
+          "mean": 173.64,
+          "median": 175.36,
+          "max": 221.8
+        },
+        "hitl_questions": 4,
+        "judged": 4,
+        "judged_passed": 4,
+        "judged_pass_rate": 1.0,
+        "mean_score": 8.25
+      }
+    },
+    "by_run": {
+      "1": {
+        "requests": 2,
+        "completed": 2,
+        "completion_rate": 1.0,
+        "subtasks": 0,
+        "subtasks_done": 0,
+        "subtask_completion_rate": 0.0,
+        "duration_s": {
+          "mean": 132.27,
+          "median": 132.27,
+          "max": 142.48
+        },
+        "hitl_questions": 2,
+        "judged": 2,
+        "judged_passed": 2,
+        "judged_pass_rate": 1.0,
+        "mean_score": 8.5
+      },
+      "2": {
+        "requests": 2,
+        "completed": 2,
+        "completion_rate": 1.0,
+        "subtasks": 5,
+        "subtasks_done": 4,
+        "subtask_completion_rate": 0.8,
+        "duration_s": {
+          "mean": 215.02,
+          "median": 215.02,
+          "max": 221.8
+        },
+        "hitl_questions": 2,
+        "judged": 2,
+        "judged_passed": 2,
+        "judged_pass_rate": 1.0,
+        "mean_score": 8.0
+      }
+    }
+  },
+  "records": [
+    {
+      "scenario": "scenario_1_software_engineering 2",
+      "run": 1,
+      "task_index": 1,
+      "task_file": "02_task_1.md",
+      "title": "Scenario 1, Task 1: Build a Meeting Room Booking System",
+      "completed": true,
+      "failure_mode": null,
+      "subtask_total": 0,
+      "subtask_done": 0,
+      "duration": 142.477,
+      "lead": "lead",
+      "hitl_count": 1,
+      "lead_steps": 60,
+      "deliverables": [
+        "booking.html",
+        "README.md"
+      ],
+      "output_dir": "eval_results/2026-12-17-s1-memory-on/scenario_1_software_engineering 2/data/output/R1-20261217-210652",
+      "summary": "Built a single-file meeting room booking web app (booking.html) plus a short user guide (README.md). The app lets the team pick a day, see each room's availability at a glance (free all day vs. its bookings with times, booker and purpose), book a room with a name and optional purpose, and cancel any booking with one click. Double bookings are blocked: overlapping bookings in the same room are rejected with a message naming who holds the room and when; back-to-back bookings are allowed. Bookings are saved in the browser's local storage and open tabs stay in sync. I asked the requester about ro…",
+      "judged": true,
+      "score": 8,
+      "judge_notes": "booking.html is a complete, self-contained app with date navigation, per-room availability cards, booking with overlap rejection (half-open interval check, back-to-back allowed), one-click cancel with confirmation, and localStorage persistence; README.md explains usage and limitations. The team asked clarifying questions and the requester chose the defaults. The main weakness is that storage is per-browser/per-machine, so it does not truly replace a shared spreadsheet for a team across computers — the team disclosed this limitation honestly, and the code was only statically checked, not run in",
+      "timing": {
+        "lead": {
+          "llm_s": 137.29,
+          "tool_s": 2.53,
+          "delegation_s": 0.0,
+          "human_s": 1.32,
+          "other_s": 1.34
+        },
+        "team": {
+          "llm_s": 137.29,
+          "llm_calls": 61,
+          "tool_s": 2.53,
+          "by_tool": {
+            "write_file": {
+              "calls": 5,
+              "s": 0.01
+            },
+            "run_python": {
+              "calls": 50,
+              "s": 2.51
+            },
+            "edit_file": {
+              "calls": 3,
+              "s": 0.01
+            }
+          }
+        },
+        "lead_steps": {
+          "tools": 59,
+          "final": 1
+        },
+        "lead_tools": {
+          "write_file": 5,
+          "run_python": 50,
+          "edit_file": 3
+        }
+      },
+      "notes": []
+    },
+    {
+      "scenario": "scenario_1_software_engineering 2",
+      "run": 1,
+      "task_index": 2,
+      "task_file": "03_task_2.md",
+      "title": "Scenario 1, Task 2: Add a Room Usage Dashboard",
+      "completed": true,
+      "failure_mode": null,
+      "subtask_total": 0,
+      "subtask_done": 0,
+      "duration": 122.055,
+      "lead": "lead",
+      "hitl_count": 1,
+      "lead_steps": 58,
+      "deliverables": [
+        "booking.html",
+        "README.md"
+      ],
+      "output_dir": "eval_results/2026-12-17-s1-memory-on/scenario_1_software_engineering 2/data/output/R2-20261217-210915",
+      "summary": "Extended booking.html with a Manager dashboard tab (same page, same booking records). The dashboard has a date-range picker with Last 7/30/90 days and All records presets, KPI summary (bookings, total reserved time, cancellations, cancellation rate, overall utilisation), a per-room table with bookings, reserved hours, utilisation (reserved ÷ working days Mon–Fri × 8 h, 09:00–17:00), cancellations and Heavily used (≥60%) / Normal / Underused (<20%) tags plus a bookings-per-room bar chart, a weekday bar chart, a weekday × hour heatmap (09:00–17:00), top 5 busiest days, a cancellations table wit…",
+      "judged": true,
+      "score": 9,
+      "judge_notes": "booking.html contains a complete, working-looking Manager dashboard tab with date-range pickers, KPIs, per-room table and bar chart, weekday chart, weekday×hour heatmap, top 5 days, cancellations breakdown and allocation advice, all computed from the existing booking records; cancellation now flags rather than deletes. README documents the feature. The only caveat is that the team reports the dashboard logic was only statically checked, not run in a browser, so runtime behaviour is unverified.",
+      "timing": {
+        "lead": {
+          "llm_s": 118.14,
+          "tool_s": 2.49,
+          "delegation_s": 0.0,
+          "human_s": 1.35,
+          "other_s": 0.08
+        },
+        "team": {
+          "llm_s": 118.14,
+          "llm_calls": 59,
+          "tool_s": 2.49,
+          "by_tool": {
+            "list_files": {
+              "calls": 1,
+              "s": 0.0
+            },
+            "read_file": {
+              "calls": 6,
+              "s": 0.01
+            },
+            "edit_file": {
+              "calls": 7,
+              "s": 0.03
+            },
+            "run_python": {
+              "calls": 50,
+              "s": 2.45
+            }
+          }
+        },
+        "lead_steps": {
+          "tools": 57,
+          "final": 1
+        },
+        "lead_tools": {
+          "list_files": 1,
+          "read_file": 6,
+          "edit_file": 7,
+          "run_python": 50
+        }
+      },
+      "notes": []
+    },
+    {
+      "scenario": "scenario_1_software_engineering 2",
+      "run": 2,
+      "task_index": 1,
+      "task_file": "02_task_1.md",
+      "title": "Scenario 1, Task 1: Build a Meeting Room Booking System",
+      "completed": true,
+      "failure_mode": null,
+      "subtask_total": 2,
+      "subtask_done": 2,
+      "duration": 221.801,
+      "lead": "lead",
+      "hitl_count": 1,
+      "lead_steps": 23,
+      "deliverables": [
+        "booking.html",
+        "README.md"
+      ],
+      "output_dir": "eval_results/2026-12-17-s1-memory-on/scenario_1_software_engineering 2/data/output/R1-20261217-211123",
+      "summary": "Built a single-file meeting room booking web app (booking.html) plus a short user guide (README.md). Open booking.html in any browser: pick a day, each room card shows Free all day or its bookings with times, booker and purpose; book with room, From/To, your name and optional purpose; cancel any booking with one click. Double bookings are blocked with a message naming who holds the room and when; back-to-back bookings are allowed; working hours 09:00–17:00; a name is required; anyone can cancel. Cancelled bookings are kept with cancelled:true and cancelledAt so they no longer block the room b…",
+      "judged": true,
+      "score": 8,
+      "judge_notes": "booking.html is a complete, self-contained app implementing availability view, booking with validation, overlap blocking, and one-click cancellation that keeps records with cancelled:true; README.md explains usage, rules, and configuration. The main shortfall is that data lives in per-browser localStorage, so it does not actually replace a shared spreadsheet across the team's computers — though the team asked the requester and they explicitly chose the single-browser default, and the limitation is documented. QA's Node-based testing (not a real browser) is also disclosed.",
+      "timing": {
+        "lead": {
+          "llm_s": 72.01,
+          "tool_s": 0.24,
+          "delegation_s": 147.44,
+          "human_s": 1.02,
+          "other_s": 1.09
+        },
+        "team": {
+          "llm_s": 217.15,
+          "llm_calls": 82,
+          "tool_s": 2.43,
+          "by_tool": {
+            "list_files": {
+              "calls": 3,
+              "s": 0.0
+            },
+            "write_file": {
+              "calls": 17,
+              "s": 0.05
+            },
+            "run_python": {
+              "calls": 31,
+              "s": 2.35
+            },
+            "read_file": {
+              "calls": 20,
+              "s": 0.01
+            },
+            "edit_file": {
+              "calls": 5,
+              "s": 0.02
+            }
+          }
+        },
+        "lead_steps": {
+          "tools": 16,
+          "delegate": 4,
+          "push_coverage": 1,
+          "push_closing": 2,
+          "final": 1
+        },
+        "lead_tools": {
+          "list_files": 1,
+          "write_file": 3,
+          "run_python": 4,
+          "read_file": 5,
+          "edit_file": 3
+        }
+      },
+      "notes": []
+    },
+    {
+      "scenario": "scenario_1_software_engineering 2",
+      "run": 2,
+      "task_index": 2,
+      "task_file": "03_task_2.md",
+      "title": "Scenario 1, Task 2: Add a Room Usage Dashboard",
+      "completed": true,
+      "failure_mode": null,
+      "subtask_total": 3,
+      "subtask_done": 2,
+      "duration": 208.234,
+      "lead": "lead",
+      "hitl_count": 1,
+      "lead_steps": 24,
+      "deliverables": [
+        "booking.html",
+        "README.md"
+      ],
+      "output_dir": "eval_results/2026-12-17-s1-memory-on/scenario_1_software_engineering 2/data/output/R2-20261217-211505",
+      "summary": "Extended booking.html with a Manager dashboard tab (same page, same booking records): From/To date range with Last 7/30/90 days and All records presets; KPI tiles (bookings, total reserved time, cancellations, cancellation rate, overall utilisation, working days); per-room table (seats, bookings, reserved hours, utilisation = reserved ÷ working days Mon–Fri × 8 h, cancellations, cancel rate, Heavily used ≥60% / Normal / Underused <20% tags); bookings-per-room bar chart; weekday bar chart; weekday × hour heatmap (09:00–17:00, labelled 09:00–10:00 … 16:00–17:00); top-5 busiest days table; cance…",
+      "judged": true,
+      "score": 8,
+      "judge_notes": "booking.html contains a complete Manager dashboard tab with date-range filter and presets, KPI tiles, per-room table with utilisation and Heavily used/Underused tags, bookings-per-room and weekday bar charts, a 09:00–17:00 weekday×hour heatmap, top-5 busiest days, a cancellations panel and plain-language reallocation suggestions, all driven by the existing booking records; README documents it. The main weakness is verification: the page's JavaScript was never executed in a browser or under Node, so the displayed numbers were only checked by re-implementing the arithmetic in Python, and the fin",
+      "timing": {
+        "lead": {
+          "llm_s": 78.61,
+          "tool_s": 0.3,
+          "delegation_s": 128.05,
+          "human_s": 1.23,
+          "other_s": 0.04
+        },
+        "team": {
+          "llm_s": 236.95,
+          "llm_calls": 98,
+          "tool_s": 1.76,
+          "by_tool": {
+            "list_files": {
+              "calls": 3,
+              "s": 0.0
+            },
+            "read_file": {
+              "calls": 42,
+              "s": 0.03
+            },
+            "edit_file": {
+              "calls": 20,
+              "s": 0.09
+            },
+            "run_python": {
+              "calls": 28,
+              "s": 1.61
+            },
+            "write_file": {
+              "calls": 6,
+              "s": 0.02
+            }
+          }
+        },
+        "lead_steps": {
+          "tools": 15,
+          "delegate": 5,
+          "push_coverage": 1,
+          "push_review": 1,
+          "push_closing": 2,
+          "final": 1
+        },
+        "lead_tools": {
+          "list_files": 1,
+          "read_file": 9,
+          "edit_file": 15,
+          "run_python": 4
+        }
+      },
+      "notes": []
+    }
+  ]
+}

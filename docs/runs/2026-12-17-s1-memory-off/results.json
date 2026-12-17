@@ -1,0 +1,394 @@
+{
+  "info": {
+    "model provider": "deepseek",
+    "answers to questions": "llm",
+    "graded by a model": true,
+    "runs per scenario": 2,
+    "memory kept between runs": false,
+    "early-stop nudges": "on",
+    "time budget per request (s)": 270.0,
+    "research limit per task": 14,
+    "lead may hand in after (share of budget)": 0.5,
+    "wall time (s)": 754
+  },
+  "summary": {
+    "overall": {
+      "requests": 4,
+      "completed": 4,
+      "completion_rate": 1.0,
+      "subtasks": 11,
+      "subtasks_done": 11,
+      "subtask_completion_rate": 1.0,
+      "duration_s": {
+        "mean": 186.07,
+        "median": 190.85,
+        "max": 220.78
+      },
+      "hitl_questions": 4,
+      "judged": 4,
+      "judged_passed": 4,
+      "judged_pass_rate": 1.0,
+      "mean_score": 9.0
+    },
+    "failure_modes": {},
+    "by_scenario": {
+      "scenario_1_software_engineering 2": {
+        "requests": 4,
+        "completed": 4,
+        "completion_rate": 1.0,
+        "subtasks": 11,
+        "subtasks_done": 11,
+        "subtask_completion_rate": 1.0,
+        "duration_s": {
+          "mean": 186.07,
+          "median": 190.85,
+          "max": 220.78
+        },
+        "hitl_questions": 4,
+        "judged": 4,
+        "judged_passed": 4,
+        "judged_pass_rate": 1.0,
+        "mean_score": 9.0
+      }
+    },
+    "by_run": {
+      "1": {
+        "requests": 2,
+        "completed": 2,
+        "completion_rate": 1.0,
+        "subtasks": 1,
+        "subtasks_done": 1,
+        "subtask_completion_rate": 1.0,
+        "duration_s": {
+          "mean": 157.57,
+          "median": 157.57,
+          "max": 173.31
+        },
+        "hitl_questions": 2,
+        "judged": 2,
+        "judged_passed": 2,
+        "judged_pass_rate": 1.0,
+        "mean_score": 9.0
+      },
+      "2": {
+        "requests": 2,
+        "completed": 2,
+        "completion_rate": 1.0,
+        "subtasks": 10,
+        "subtasks_done": 10,
+        "subtask_completion_rate": 1.0,
+        "duration_s": {
+          "mean": 214.58,
+          "median": 214.58,
+          "max": 220.78
+        },
+        "hitl_questions": 2,
+        "judged": 2,
+        "judged_passed": 2,
+        "judged_pass_rate": 1.0,
+        "mean_score": 9.0
+      }
+    }
+  },
+  "records": [
+    {
+      "scenario": "scenario_1_software_engineering 2",
+      "run": 1,
+      "task_index": 1,
+      "task_file": "02_task_1.md",
+      "title": "Scenario 1, Task 1: Build a Meeting Room Booking System",
+      "completed": true,
+      "failure_mode": null,
+      "subtask_total": 1,
+      "subtask_done": 1,
+      "duration": 173.313,
+      "lead": "lead",
+      "hitl_count": 2,
+      "lead_steps": 60,
+      "deliverables": [
+        "app.py",
+        "rooms.json",
+        "test_app.py",
+        "README.md"
+      ],
+      "output_dir": "eval_results/2026-12-17-s1-memory-off/scenario_1_software_engineering 2/run1/data/output/R1-20261217-211839",
+      "summary": "Built a working meeting room booking web app (Python 3 stdlib only, no installs). Files: app.py (HTTP server + booking logic + single-page HTML/CSS/JS UI), rooms.json (4 rooms: Aurora 4, Borealis 8, Cascade 12, Dune 20, each with capacity and equipment notes), test_app.py (21 unittest tests), README.md (how to run, rules, UI guide, API reference). I ran the test suite myself: 21 tests, all OK — covering booking succeeds, overlapping booking rejected with HTTP 409, adjacent booking allowed, cancel frees the slot, out-of-hours rejected, non-30-min boundaries rejected, concurrent requests cannot…",
+      "judged": true,
+      "score": 9,
+      "judge_notes": "app.py, rooms.json, test_app.py and README.md are complete and consistent: the server enforces 08:00-18:00 30-minute slots, rejects overlaps with HTTP 409 naming the existing booking, uses a lock plus atomic writes, and the UI provides an availability grid, booking form and cancel list. The README and final reply explain how to run and use it. I could not re-run the test suite myself, but the 21 tests in test_app.py cover all the required scenarios and the code matches them.",
+      "timing": {
+        "lead": {
+          "llm_s": 95.28,
+          "tool_s": 20.25,
+          "delegation_s": 54.82,
+          "human_s": 1.13,
+          "other_s": 1.83
+        },
+        "team": {
+          "llm_s": 143.33,
+          "llm_calls": 75,
+          "tool_s": 26.99,
+          "by_tool": {
+            "run_python": {
+              "calls": 10,
+              "s": 26.97
+            },
+            "read_file": {
+              "calls": 2,
+              "s": 0.0
+            },
+            "write_file": {
+              "calls": 5,
+              "s": 0.01
+            },
+            "edit_file": {
+              "calls": 1,
+              "s": 0.0
+            },
+            "delete_file": {
+              "calls": 2,
+              "s": 0.0
+            },
+            "list_files": {
+              "calls": 1,
+              "s": 0.0
+            }
+          }
+        },
+        "lead_steps": {
+          "tools": 57,
+          "delegate": 2,
+          "push_coverage": 1,
+          "final": 1
+        },
+        "lead_tools": {
+          "run_python": 5,
+          "read_file": 2
+        }
+      },
+      "notes": []
+    },
+    {
+      "scenario": "scenario_1_software_engineering 2",
+      "run": 1,
+      "task_index": 2,
+      "task_file": "03_task_2.md",
+      "title": "Scenario 1, Task 2: Add a Room Usage Dashboard",
+      "completed": true,
+      "failure_mode": null,
+      "subtask_total": 0,
+      "subtask_done": 0,
+      "duration": 141.818,
+      "lead": "lead",
+      "hitl_count": 0,
+      "lead_steps": 60,
+      "deliverables": [
+        "dashboard.py",
+        "test_dashboard.py"
+      ],
+      "output_dir": "eval_results/2026-12-17-s1-memory-off/scenario_1_software_engineering 2/run1/data/output/R2-20261217-212134",
+      "summary": "Added a manager dashboard on top of the existing booking records. New file dashboard.py (Python 3 stdlib only, no installs) serves an interactive page at http://localhost:8001/ (run `python3 dashboard.py`, or `PORT=9001 python3 dashboard.py`) and a JSON endpoint GET /api/dashboard?start=YYYY-MM-DD&end=YYYY-MM-DD. It reads the same rooms.json and bookings.json the booking app writes, so no data migration is needed. The page has a date-range picker (plus Last 30 days / Last 90 days / This month buttons) and shows: summary cards (bookings, total time reserved, overall utilisation, cancellations …",
+      "judged": true,
+      "score": 9,
+      "judge_notes": "dashboard.py delivers a working, self-contained interactive dashboard (date-range picker, summary cards, per-room booking and time bar charts, utilisation table with Heavily used/Moderate/Underused tags, allocation advice notes, busiest-day and busiest-slot column charts, cancellation rate and per-room cancellations) reading the existing rooms.json/bookings.json, backed by 9 passing unit/HTTP tests. The only unmet item is the optional invitation to ask the requester about unclear requirements, which the team never did; the README was also not updated, though that was not requested.",
+      "timing": {
+        "lead": {
+          "llm_s": 115.47,
+          "tool_s": 26.27,
+          "delegation_s": 0.0,
+          "human_s": 0.0,
+          "other_s": 0.08
+        },
+        "team": {
+          "llm_s": 115.47,
+          "llm_calls": 61,
+          "tool_s": 26.27,
+          "by_tool": {
+            "list_files": {
+              "calls": 2,
+              "s": 0.0
+            },
+            "read_file": {
+              "calls": 10,
+              "s": 0.01
+            },
+            "run_python": {
+              "calls": 9,
+              "s": 26.26
+            },
+            "write_file": {
+              "calls": 2,
+              "s": 0.01
+            }
+          }
+        },
+        "lead_steps": {
+          "tools": 59,
+          "final": 1
+        },
+        "lead_tools": {
+          "list_files": 2,
+          "read_file": 10,
+          "run_python": 9,
+          "write_file": 2
+        }
+      },
+      "notes": []
+    },
+    {
+      "scenario": "scenario_1_software_engineering 2",
+      "run": 2,
+      "task_index": 1,
+      "task_file": "02_task_1.md",
+      "title": "Scenario 1, Task 1: Build a Meeting Room Booking System",
+      "completed": true,
+      "failure_mode": null,
+      "subtask_total": 4,
+      "subtask_done": 4,
+      "duration": 220.777,
+      "lead": "lead",
+      "hitl_count": 1,
+      "lead_steps": 27,
+      "deliverables": [
+        "app.py",
+        "README.md",
+        "test_app.py"
+      ],
+      "output_dir": "eval_results/2026-12-17-s1-memory-off/scenario_1_software_engineering 2/run2/data/output/R1-20261217-212401",
+      "summary": "Built a browser-based meeting room booking system (single-file Python stdlib web app, no dependencies) that replaces the shared spreadsheet. Four cards: (1) Check availability — pick a date and see each room's free slots and existing bookings; (2) Book a room — room, date, start/end, name, optional title/attendees; overlapping bookings in the same room are rejected with a message naming the conflict, bookings must be today and within 08:00–20:00, attendees can't exceed capacity; (3) Bookings & cancellations — filterable list, Cancel marks the booking cancelled (kept as history, struck through…",
+      "judged": true,
+      "score": 9,
+      "judge_notes": "The delivered app.py is a complete, runnable stdlib web app with availability view, booking with overlap rejection, cancellation that frees the slot and keeps history, editable rooms, and same-day 08:00–20:00 validation; README.md documents startup, UI steps and API, and test_app.py covers the main flow. Minor gaps: capacity 0 is coerced to 1 rather than rejected, and the final same-day date-rule change was not re-reviewed by teammates (though the code and tests reflect it).",
+      "timing": {
+        "lead": {
+          "llm_s": 86.47,
+          "tool_s": 4.69,
+          "delegation_s": 127.12,
+          "human_s": 1.32,
+          "other_s": 1.18
+        },
+        "team": {
+          "llm_s": 242.17,
+          "llm_calls": 91,
+          "tool_s": 13.91,
+          "by_tool": {
+            "run_python": {
+              "calls": 26,
+              "s": 13.78
+            },
+            "write_file": {
+              "calls": 16,
+              "s": 0.04
+            },
+            "edit_file": {
+              "calls": 21,
+              "s": 0.07
+            },
+            "read_file": {
+              "calls": 31,
+              "s": 0.02
+            }
+          }
+        },
+        "lead_steps": {
+          "tools": 18,
+          "push_review": 1,
+          "delegate": 4,
+          "push_coverage": 1,
+          "push_requirements": 1,
+          "push_closing": 2,
+          "final": 1
+        },
+        "lead_tools": {
+          "run_python": 9,
+          "write_file": 4,
+          "edit_file": 21,
+          "read_file": 1
+        }
+      },
+      "notes": []
+    },
+    {
+      "scenario": "scenario_1_software_engineering 2",
+      "run": 2,
+      "task_index": 2,
+      "task_file": "03_task_2.md",
+      "title": "Scenario 1, Task 2: Add a Room Usage Dashboard",
+      "completed": true,
+      "failure_mode": null,
+      "subtask_total": 6,
+      "subtask_done": 6,
+      "duration": 208.384,
+      "lead": "lead",
+      "hitl_count": 1,
+      "lead_steps": 30,
+      "deliverables": [
+        "app.py",
+        "README.md",
+        "test_app.py"
+      ],
+      "output_dir": "eval_results/2026-12-17-s1-memory-off/scenario_1_software_engineering 2/run2/data/output/R2-20261217-212742",
+      "summary": "Added a read-only Manager dashboard to the meeting room booking system (app.py): a new GET /api/dashboard?from=&to= endpoint that aggregates the existing booking records (bookings.json) and a 'Manager dashboard' card with From/To pickers and Last 7/30 days presets. It shows KPI tiles (active bookings, total hours reserved, cancelled count, cancellation rate), busiest day and busiest hour, a per-room table (bookings, cancelled, hours, utilisation %, verdict Heavily used ≥60% / Underused <20% / Moderate), bar charts for bookings per room, utilisation per room, bookings per day, per hour and per…",
+      "judged": true,
+      "score": 9,
+      "judge_notes": "app.py contains a complete /api/dashboard endpoint aggregating bookings.json and a Manager dashboard card with date pickers, presets, KPI tiles, busiest day/hour, per-room table with utilisation and verdicts, five bar charts and an allocation suggestion; README and test_app.py (with dashboard assertions) match the code. The only unverified aspect is the browser rendering, which the team itself flagged as not clicked through, but the HTML/JS is present and consistent.",
+      "timing": {
+        "lead": {
+          "llm_s": 75.9,
+          "tool_s": 2.1,
+          "delegation_s": 129.29,
+          "human_s": 1.04,
+          "other_s": 0.05
+        },
+        "team": {
+          "llm_s": 241.97,
+          "llm_calls": 127,
+          "tool_s": 28.97,
+          "by_tool": {
+            "list_files": {
+              "calls": 5,
+              "s": 0.0
+            },
+            "read_file": {
+              "calls": 58,
+              "s": 0.04
+            },
+            "edit_file": {
+              "calls": 7,
+              "s": 0.02
+            },
+            "run_python": {
+              "calls": 46,
+              "s": 28.9
+            },
+            "write_file": {
+              "calls": 4,
+              "s": 0.0
+            },
+            "delete_file": {
+              "calls": 1,
+              "s": 0.0
+            }
+          }
+        },
+        "lead_steps": {
+          "tools": 21,
+          "push_review": 1,
+          "delegate": 5,
+          "push_coverage": 1,
+          "push_closing": 2,
+          "final": 1
+        },
+        "lead_tools": {
+          "list_files": 1,
+          "read_file": 10,
+          "edit_file": 7,
+          "run_python": 5,
+          "write_file": 1,
+          "delete_file": 1
+        }
+      },
+      "notes": []
+    }
+  ]
+}
