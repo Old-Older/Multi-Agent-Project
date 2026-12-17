@@ -168,7 +168,7 @@ POSIX 命令执行分支也尚未实测。
 | End-to-end execution time | 未测；上面的秒数是测试套件耗时 |
 | Task failure modes | 尚未开展课程任务集评测 |
 | Memory evolution | 本批未评估记忆进化效果 |
-| Commit history screenshots | 待完成本批提交及后续持续开发后整理 |
+| Commit history screenshots | 待完成本批提交及后续持续开发后整理（现状：已整理，见文末"课程评测指标的现状"） |
 
 ---
 
