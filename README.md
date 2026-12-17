@@ -10,7 +10,7 @@ project of HKUST MAIE5221 (NLP).
 
 1. **System design** — [System Architecture Document (PDF, 4 pages)](docs/reports/System-Architecture.pdf). See pp. 1–2 for routing and delegation, p. 3 for memory and adaptation, and p. 4 for sandbox isolation and an execution trace.
 2. **Evaluation** — [Final Performance Report (PDF, pp. 1–4)](docs/reports/Final-Performance-Report.pdf). Table 1 on p. 2 separates execution completion from output quality. The [Round 16 Mid Test results](docs/runs/2026-11-20-round16-fast-all3/report.md) show all six requests completed and three met the model judge's requirements. See [reproduction instructions](#reproducing-the-evaluation).
-3. **Team contributions** — [Appendix A of the performance report (pp. 6–16)](docs/reports/Final-Performance-Report.pdf#page=6) lists both members and shows all 126 commits through [81b12a2](https://github.com/Old-Older/Multi-Agent-Project/commits/81b12a26215ede01dfb57109a521032a6fdcbc6d/). The [live commit history](https://github.com/Old-Older/Multi-Agent-Project/commits/main/) includes later updates.
+3. **Team contributions** — [Appendix A of the performance report (pp. 5–14)](docs/reports/Final-Performance-Report.pdf#page=5) lists both members and shows all 126 commits through [81b12a2](https://github.com/Old-Older/Multi-Agent-Project/commits/81b12a26215ede01dfb57109a521032a6fdcbc6d/). The [live commit history](https://github.com/Old-Older/Multi-Agent-Project/commits/main/) includes later updates.
 
 ### Commit author names
 

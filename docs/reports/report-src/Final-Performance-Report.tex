@@ -1,0 +1,162 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{graphicx,booktabs,times,tikz,array,xcolor}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{0.5em}\setlength{\parindent}{0pt}
+\title{Evolutionary Multi-Agent Collaboration System}
+\author{Yimin Jian \qquad Heyang Li\\ The Hong Kong University of Science and Technology}
+\date{MAIE 5221 Natural Language Processing --- Final Performance Report}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent We evaluated teams of four role-specific agents on six requests from the MAIE 5221 Mid Test. In the latest archived full-suite run (Round 16), the system completed all six requests and 40 of 41 delegated tasks. A model judge accepted three outputs. Both newsroom articles exceeded their agreed lengths, and a sector briefing named individual issuers despite an explicit exclusion. The mean request time was 287.18 seconds, and the lead spent about 62\% of request time waiting for teammates. We also compared runs with and without persistent memory on two scenarios (four requests each). We measured no benefit from memory: score differences were within the spread between repeated runs, and almost no run failed, so the memories held few lessons from failure. Separate tests confirm that stored experience reaches the next session. These results point to two priorities: verify constraints on the delivered files, and measure the delay each delegation adds.
+\end{abstract}
+
+\section{Evaluation scope}
+The system receives a natural-language request, selects a lead from a team of specialists and lets that lead distribute work. We ask three questions. Can the team finish the work it starts? Does the delivered output satisfy the requester? How much time does collaboration consume?
+
+\textbf{Evidence boundary.} The repository identifies the six tasks as the Mid Test. The final test set had not been released when this report was written, so all benchmark figures describe the Mid Test. We use Round 16, recorded on 20 November 2026, as the primary observation because it is the latest full run in the archive.
+
+\section{System under evaluation}
+A message bus supports direct and group conversations. A model selects a lead for the session. Each worker can ask the requester a question, invoke tools or delegate to another specialist. A deterministic router tracks assignments, limits delegation depth and retries, and transfers selected files between workspaces.
+
+Workers can search the web, retrieve pages, edit files, run Python and use Git. Deletions and Git operations require approval. The local sandbox separates working directories. Commands still run with the host user's privileges, so directory separation alone cannot contain untrusted code; a Docker sandbox is not yet implemented.
+
+\section{Experimental protocol}
+Each scenario defines four roles and two successive requests. The second request uses the same team and conversation. For example, the software team extends its booking application with a dashboard. The two requests share context and cannot be treated as independent trials.
+
+Round 16 ran on Windows with DeepSeek. A model answered clarification questions and a model assessed the outputs. The team asked one question per request. Automated answers let the harness run unattended but do not measure human response time or user satisfaction.
+
+The fast configuration set a 270-second planning budget, a research limit of 14 per task and a minimum hand-in point halfway through the budget. Early-stop reminders were active. Each scenario ran once with memory retention between runs disabled.
+
+\section{Outcome definitions}
+\emph{Request completion} counts successful root outcomes divided by issued requests. \emph{Subtask completion} counts completed delegated tasks divided by recorded delegations, excluding declines. A failed delegation can coexist with a successful root outcome. \emph{Acceptance} counts the judge's positive decisions; the judge also returns a score out of ten. \emph{Latency} is elapsed seconds from assignment to the final response. Total suite wall time is reported separately.
+
+\section{Execution and quality by request}
+\begin{table}[h]\centering\small
+\caption{Round 16. The overall row gives totals for counts and unweighted means for time and score. The harness recorded 1,737 seconds of wall time for the suite.}
+\begin{tabular}{@{}llccrcl@{}}
+\toprule
+Team & Requested output & Done & Subtasks & Time (s) & Score & Verdict\\
+\midrule
+Software & Booking system & Yes & 6/7 & 358.25 & 8 & Met\\
+Software & Usage dashboard & Yes & 8/8 & 336.51 & 8 & Met\\
+Newsroom & Campus news package & Yes & 5/5 & 248.19 & 6 & Unmet\\
+Newsroom & AI detector fact-check & Yes & 6/6 & 234.11 & 7 & Unmet\\
+Fund & Investment proposal & Yes & 6/6 & 195.19 & 9 & Met\\
+Fund & Semiconductor briefing & Yes & 9/9 & 350.83 & 6 & Unmet\\
+\midrule
+Overall & Six requests & 6/6 & 40/41 & 287.18 & 7.33 & 3/6 met\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Where the team fell short}
+Request completion reached 100\% and subtask completion reached 97.56\%. Yet the judge accepted only 50\% of outputs. All three rejected outputs came from requests where every delegated task completed. Counting successful delegations alone would have missed every rejection.
+
+\textbf{Newsroom.} The judge counted 989 words in an article requested at 600--800 words. The article repeated a section that the editor had already flagged. The second article ran to approximately 1,054 words against a 700--900 target. A final check should extract the article body, count its words and detect repeated paragraphs after the last edit.
+
+\textbf{Fund.} The investment proposal earned the highest score, 9/10. The semiconductor briefing delivered a navigable 14-slide deck, but slides 9 and 10 named issuers despite the requester's exclusion. Reviewers had flagged the issue. The lead should keep that finding open until the team rechecks the revised slides.
+
+\textbf{Software.} Both requests passed. Even here, the judge found that the booking team's claim to have addressed every review item exceeded the evidence. The team should link its final claims to tests run on the exact version delivered.
+
+\subsection{Where the time went}
+Median latency was 292.35 seconds. Four requests exceeded the 270-second planning budget, with a maximum of 358.25 seconds. The budget guided the agents' decisions but did not enforce a hard deadline. The lead spent about 1,073 of 1,723 request seconds waiting for teammates. This interval includes useful work by specialists. Summing all workers' model times would double-count concurrent activity.
+
+\begin{figure}[h]\centering
+\begin{tikzpicture}[x=0.085cm,y=0.7cm]
+\foreach \n/\v/\i in {Software/69/0, Newsroom/61/1, Fund/55/2}{
+ \node[anchor=east] at (-1,-\i) {\small \n};
+ \fill[gray!70] (0,-\i-0.3) rectangle (\v,-\i+0.3);
+ \node[anchor=west] at (\v+1,-\i) {\small \v\%};
+}
+\draw (0,0.6) -- (0,-2.6);
+\end{tikzpicture}
+\caption{Lead waiting time as a share of total request time within each team. Bars start at zero.}
+\end{figure}
+
+The booking request had the longest wait, about 279 seconds. By contrast, the fund proposal took 195 seconds in total and earned the highest score. A useful next experiment would compare independent reviews issued together with the same reviews issued sequentially, keeping the acceptance criteria fixed.
+
+\section{Comparing configurations and revisions}
+\begin{table}[h]\centering\small
+\caption{Seven archived runs on the same six requests, 19--20 November 2026. Round 11 used macOS and later rounds used Windows. Each row represents one pass. Agents chose how many subtasks to create.}
+\begin{tabular}{@{}rlcccrr@{}}
+\toprule
+Round & Configuration & Requests done & Subtasks done & Accepted & Mean time (s) & Mean score\\
+\midrule
+11 & Full & 5/6 & 51/62 & 2/6 & 693.87 & 6.17\\
+11 & Fast & 5/6 & 35/37 & 2/6 & 311.36 & 7.17\\
+12 & Fast & 5/6 & 41/42 & 2/6 & 281.28 & 5.67\\
+13 & Fast & 5/6 & 30/32 & 3/6 & 244.34 & 6.33\\
+14 & Fast & 6/6 & 38/44 & 2/6 & 267.59 & 7.17\\
+15 & Fast & 6/6 & 29/32 & 3/6 & 252.26 & 7.33\\
+16 & Fast & 6/6 & 40/41 & 3/6 & 287.18 & 7.33\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The cost of a larger budget}
+In Round 11, the full setting allowed 900 seconds per request and 28 research actions per task, versus 270 seconds per request and 14 research actions per task in fast mode. The full setting also removed the minimum hand-in time. Both settings completed five requests and earned two positive verdicts. Fast mode reduced observed mean latency by 55.1\%. The comparison supports using fast mode as a practical default, although it cannot isolate the effect of any one setting.
+
+\textbf{Changes across rounds.} The dashboard was the unfinished request in Rounds 12 and 13. All requests finished in Round 14, but only two passed review. Web fetching was unavailable in Rounds 12--14 and available in Rounds 15--16. Software changes, access to sources and model variability all complicate comparisons.
+
+\section{Memory and adaptation}
+Each worker stores experience in a private JSONL file. It retrieves relevant records for a new goal and can add a lesson after a failure. A short performance profile helps teammates decide whom to ask.
+
+In a scripted test, the developer began with no history. After a restart, a dashboard request retrieved the earlier booking summary, including its Flask and SQLite choices. A second test recovered an empty-page failure on a later fetch request. Changing the data directory produced an empty history. All 34 tests in the two memory test modules passed in a local verification run. These tests inspect prompts sent to a mock model: they show that stored information reaches the next session, not whether a live agent uses it well.
+
+\subsection{Memory experiment}
+On 17 December 2026 we ran the fund and software scenarios twice in succession under each of two conditions: memory kept between the two runs (\texttt{--keep-memory}), and a control in which it was not. Each condition has two runs of two requests (four requests); DeepSeek, fast configuration, a model answering the team's questions and grading the outputs. Conditions ran one after the other. The runs are archived under \texttt{docs/runs/2026-12-17-*}.
+
+\begin{table}[h]\centering\small
+\caption{Memory kept versus control, four requests per row.}
+\begin{tabular}{@{}llccccr@{}}
+\toprule
+Scenario & Condition & Done & Subtasks & Met & Mean score & Mean time (s)\\
+\midrule
+Fund & memory kept & 4/4 & 24/24 & 2/4 & 8.00 & 282\\
+Fund & control & 4/4 & 16/16 & 3/4 & 7.75 & 220\\
+Software & memory kept & 4/4 & 4/5 & 4/4 & 8.25 & 174\\
+Software & control & 4/4 & 11/11 & 4/4 & 9.00 & 186\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Memories were saved: after the fund runs the four agents held 28 entries. Score differences of 0.25 and 0.75 points point in opposite directions and are smaller than the spread between repeated runs of one configuration (5.67 to 7.33 in Table~2). In the control condition the second run also improved on the first (fund score 7.0 to 8.5), so a higher second run is not evidence of recall.
+
+\textbf{What this does not show.} Each condition has four requests, one pass and a model judge; these are not statistics. Almost nothing failed in any run, so the memories held few lessons from failure, the case in which recall should matter most. We did not check whether second-run agents retrieved and used first-run entries. A decisive test needs a task that fails reliably and more repetitions: freeze the revision, model, prompts and time limits; start both conditions empty; reset workspaces and conversations; and compare acceptance, latency and recurrence of previously recorded failures over paired trials.
+
+\section{Conclusion}
+The strongest evidence for improvement comes from the rejected files. Each had a concrete constraint that survived review without correction. Rechecking those constraints after the last edit would target observed failures directly. The memory comparison showed no measurable effect on these two scenarios; whether memory helps on tasks that fail remains open.
+
+\paragraph{Reproducibility.} Repository \texttt{Old-Older/Multi-Agent-Project}. Benchmark rounds 11--16 are archived under \texttt{docs/runs/}; the memory experiment is under \texttt{docs/runs/2026-12-17-*}. The commit history in Appendix A is as of 17 December 2026.
+
+\clearpage
+\section*{A\quad Git Commit History}
+\texttt{https://github.com/Old-Older/Multi-Agent-Project}
+
+Screenshots of the live GitHub history of \texttt{main}, taken on 17 December 2026: 126 commits through \texttt{81b12a2}, on 12 distinct days between 29 October and 17 December 2026. The following pages show the commits from newest to oldest.
+
+\medskip
+\noindent\begin{tabular}{@{}llll@{}}
+\toprule
+Team member & GitHub username & Other git author names & Commits\\
+\midrule
+JIAN Yimin & Minus1min & Miranda Jian & 80\\
+LI Heyang & ArkcS & RGala, Heyang, Heyang Li & 46\\
+\bottomrule
+\end{tabular}
+
+\medskip
+Each member committed from more than one account, so git shows five author names for two people. The \emph{and claude} in a byline marks a commit written together with Claude Code.
+\clearpage\noindent\includegraphics[width=\textwidth,height=0.93\textheight,keepaspectratio]{s1.png}
+\clearpage\noindent\includegraphics[width=\textwidth,height=0.93\textheight,keepaspectratio]{s2.png}
+\clearpage\noindent\includegraphics[width=\textwidth,height=0.93\textheight,keepaspectratio]{s3.png}
+\clearpage\noindent\includegraphics[width=\textwidth,height=0.93\textheight,keepaspectratio]{s4.png}
+\clearpage\noindent\includegraphics[width=\textwidth,height=0.93\textheight,keepaspectratio]{s5.png}
+\clearpage\noindent\includegraphics[width=\textwidth,height=0.93\textheight,keepaspectratio]{s6.png}
+\clearpage\noindent\includegraphics[width=\textwidth,height=0.93\textheight,keepaspectratio]{s7.png}
+\clearpage\noindent\includegraphics[width=\textwidth,height=0.93\textheight,keepaspectratio]{s8.png}
+\clearpage\noindent\includegraphics[width=\textwidth,height=0.93\textheight,keepaspectratio]{s9.png}
+\clearpage\noindent\includegraphics[width=\textwidth,height=0.93\textheight,keepaspectratio]{s10.png}
+nd{document}
