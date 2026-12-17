@@ -12,6 +12,17 @@ project of HKUST MAIE5221 (NLP).
 2. **Evaluation** — [Final Performance Report (PDF, pp. 1–4)](docs/reports/Final-Performance-Report.pdf). Table 1 on p. 2 separates execution completion from output quality. The [Round 16 Mid Test results](docs/runs/2026-11-20-round16-fast-all3/report.md) show all six requests completed and three met the model judge's requirements. See [reproduction instructions](#reproducing-the-evaluation).
 3. **Team contributions** — [Appendix A of the performance report (pp. 5–11)](docs/reports/Final-Performance-Report.pdf#page=5) lists both members and shows all 122 commits through [7745cc2](https://github.com/Old-Older/Multi-Agent-Project/commits/7745cc27bb47c33a1a7074ce70df531ec92e538c/). The [live commit history](https://github.com/Old-Older/Multi-Agent-Project/commits/main/) includes later updates.
 
+### Commit author names
+
+Git shows several author names because each member committed from more than one account. They map to two people:
+
+| Git / GitHub author | Team member |
+|---|---|
+| Miranda Jian, Minus1min | Yimin Jian |
+| RGala, Heyang, Heyang Li | Heyang Li |
+
+Of 124 commits on `main` (as of 2026-12-17), Yimin Jian has 78 and Heyang Li has 46, spread over 2026-10-29 to 2026-11-25 plus documentation updates on 2026-12-17.
+
 ## Using the system
 
 You describe a **team** (who is in it and what each member is responsible for) in a Markdown file.
