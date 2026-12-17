@@ -6,6 +6,14 @@ A backend framework where several agents with different roles talk to a human, s
 among themselves, run tools in private workspaces, and learn from earlier tasks. It is the final
 project of HKUST MAIE5221 (NLP).
 
+## Review guide for instructors and TAs
+
+1. **System design** — [System Architecture Document (PDF, 4 pages)](docs/reports/System-Architecture.pdf). See pp. 1–2 for routing and delegation, p. 3 for memory and adaptation, and p. 4 for sandbox isolation and an execution trace.
+2. **Evaluation** — [Final Performance Report (PDF, pp. 1–4)](docs/reports/Final-Performance-Report.pdf). Table 1 on p. 2 separates execution completion from output quality. The [Round 16 Mid Test results](docs/runs/2026-11-20-round16-fast-all3/report.md) show all six requests completed and three met the model judge's requirements. See [reproduction instructions](#reproducing-the-evaluation).
+3. **Team contributions** — [Appendix A of the performance report (pp. 5–11)](docs/reports/Final-Performance-Report.pdf#page=5) lists both members and shows all 122 commits through [7745cc2](https://github.com/Old-Older/Multi-Agent-Project/commits/7745cc27bb47c33a1a7074ce70df531ec92e538c/). The [live commit history](https://github.com/Old-Older/Multi-Agent-Project/commits/main/) includes later updates.
+
+## Using the system
+
 You describe a **team** (who is in it and what each member is responsible for) in a Markdown file.
 When you give the team a request, one member **leads** it: asks you questions when something is
 unclear, hands parts of the work to teammates, checks the results and reports back. Every agent has
