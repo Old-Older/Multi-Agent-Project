@@ -1,0 +1,429 @@
+{
+  "info": {
+    "model provider": "deepseek",
+    "answers to questions": "llm",
+    "graded by a model": true,
+    "runs per scenario": 2,
+    "memory kept between runs": true,
+    "early-stop nudges": "on",
+    "time budget per request (s)": 270.0,
+    "research limit per task": 14,
+    "lead may hand in after (share of budget)": 0.5,
+    "wall time (s)": 1138
+  },
+  "summary": {
+    "overall": {
+      "requests": 4,
+      "completed": 4,
+      "completion_rate": 1.0,
+      "subtasks": 24,
+      "subtasks_done": 24,
+      "subtask_completion_rate": 1.0,
+      "duration_s": {
+        "mean": 282.16,
+        "median": 252.62,
+        "max": 394.86
+      },
+      "hitl_questions": 4,
+      "judged": 4,
+      "judged_passed": 2,
+      "judged_pass_rate": 0.5,
+      "mean_score": 8.0
+    },
+    "failure_modes": {},
+    "by_scenario": {
+      "scenario_3_securities_fund 2": {
+        "requests": 4,
+        "completed": 4,
+        "completion_rate": 1.0,
+        "subtasks": 24,
+        "subtasks_done": 24,
+        "subtask_completion_rate": 1.0,
+        "duration_s": {
+          "mean": 282.16,
+          "median": 252.62,
+          "max": 394.86
+        },
+        "hitl_questions": 4,
+        "judged": 4,
+        "judged_passed": 2,
+        "judged_pass_rate": 0.5,
+        "mean_score": 8.0
+      }
+    },
+    "by_run": {
+      "1": {
+        "requests": 2,
+        "completed": 2,
+        "completion_rate": 1.0,
+        "subtasks": 10,
+        "subtasks_done": 10,
+        "subtask_completion_rate": 1.0,
+        "duration_s": {
+          "mean": 311.7,
+          "median": 311.7,
+          "max": 394.86
+        },
+        "hitl_questions": 2,
+        "judged": 2,
+        "judged_passed": 1,
+        "judged_pass_rate": 0.5,
+        "mean_score": 8.0
+      },
+      "2": {
+        "requests": 2,
+        "completed": 2,
+        "completion_rate": 1.0,
+        "subtasks": 14,
+        "subtasks_done": 14,
+        "subtask_completion_rate": 1.0,
+        "duration_s": {
+          "mean": 252.62,
+          "median": 252.62,
+          "max": 265.22
+        },
+        "hitl_questions": 2,
+        "judged": 2,
+        "judged_passed": 1,
+        "judged_pass_rate": 0.5,
+        "mean_score": 8.0
+      }
+    }
+  },
+  "records": [
+    {
+      "scenario": "scenario_3_securities_fund 2",
+      "run": 1,
+      "task_index": 1,
+      "task_file": "02_task_1.md",
+      "title": "Scenario 3, Task 1: Develop a Simulated Investment Proposal",
+      "completed": true,
+      "failure_mode": null,
+      "subtask_total": 4,
+      "subtask_done": 4,
+      "duration": 228.552,
+      "lead": "fund_manager",
+      "hitl_count": 1,
+      "lead_steps": 60,
+      "deliverables": [
+        "US_Stock_Proposal_HKD1m.md",
+        "introduction_plain_language.md"
+      ],
+      "output_dir": "eval_results/2026-12-17-memory-on/scenario_3_securities_fund 2/data/output/R1-20261217-202833",
+      "summary": "Built a simulated US-stock investment proposal for a 25-year-old Hong Kong investor with HKD 1,000,000. I first asked the requester about objectives, horizon and risk preference; they confirmed the defaults: long-term capital growth, 10+ year horizon, growth-oriented but diversified, tolerance of a 30–40% drawdown. Three research briefs (market snapshot, macro/risk snapshot, risk assessment) and a plain-language introduction were produced by teammates and reconciled into one main proposal. The proposal sets an 85% equity / 10% bond / 5% cash allocation (55% S&P 500 core, 15% US mid/small-cap …",
+      "judged": true,
+      "score": 9,
+      "judge_notes": "The team asked the clarifying questions, received the client's confirmed defaults, and delivered a complete main proposal (allocation table, seven reasons, 13 quantified risks, implementation steps, dated sources) plus a jargon-free introduction. Minor weaknesses: the introduction is ~690 words versus the 400–600 target, and a few figures (SIPC limits, VXUS TER, 2022 drawdown) are explicitly flagged as unverified, but these are disclosed rather than hidden.",
+      "timing": {
+        "lead": {
+          "llm_s": 126.59,
+          "tool_s": 2.14,
+          "delegation_s": 96.9,
+          "human_s": 1.23,
+          "other_s": 1.69
+        },
+        "team": {
+          "llm_s": 341.32,
+          "llm_calls": 121,
+          "tool_s": 35.02,
+          "by_tool": {
+            "read_file": {
+              "calls": 23,
+              "s": 0.01
+            },
+            "write_file": {
+              "calls": 15,
+              "s": 0.05
+            },
+            "edit_file": {
+              "calls": 5,
+              "s": 0.02
+            },
+            "run_python": {
+              "calls": 46,
+              "s": 2.26
+            },
+            "list_files": {
+              "calls": 4,
+              "s": 0.0
+            },
+            "web_search": {
+              "calls": 33,
+              "s": 31.21
+            },
+            "fetch_url": {
+              "calls": 1,
+              "s": 1.46
+            }
+          }
+        },
+        "lead_steps": {
+          "delegate": 2,
+          "push_coverage": 1,
+          "tools": 57,
+          "final": 1
+        },
+        "lead_tools": {
+          "read_file": 20,
+          "write_file": 1,
+          "edit_file": 1,
+          "run_python": 43
+        }
+      },
+      "notes": []
+    },
+    {
+      "scenario": "scenario_3_securities_fund 2",
+      "run": 1,
+      "task_index": 2,
+      "task_file": "03_task_2.md",
+      "title": "Scenario 3, Task 2: The Future of the Semiconductor Industry: An HTML Slide Presentation",
+      "completed": true,
+      "failure_mode": null,
+      "subtask_total": 6,
+      "subtask_done": 6,
+      "duration": 394.856,
+      "lead": "fund_manager",
+      "hitl_count": 1,
+      "lead_steps": 48,
+      "deliverables": [
+        "semiconductor_outlook_2027_2030.html"
+      ],
+      "output_dir": "eval_results/2026-12-17-memory-on/scenario_3_securities_fund 2/data/output/R2-20261217-203221",
+      "summary": "Delivered semiconductor_outlook_2027_2030.html — a 14-slide, self-contained, keyboard-navigable HTML deck on the future of the semiconductor industry from an end-of-2026 perspective, for the internal fund team (PMs, analysts, risk), 2027–2030 horizon, USD base, sector and sub-segment positioning only. I asked the requester one consolidated question first (audience, focus, scope, format, currency) and they confirmed all defaults. Three parallel research briefs (market/memory/AI compute; policy and geopolitics; demand beyond AI, valuation and bear case) were produced and reconciled into the dec…",
+      "judged": false,
+      "score": 7,
+      "judge_notes": "The deck is substantive, well-sourced and covers every agreed focus area, with investment implications, seven risks, falsifiers, a catalyst calendar, sources and a glossary, and it is keyboard-navigable in one file. However, the delivered file still contains mechanical defects the team's own reviewers flagged: a duplicated, malformed 'Memory (HBM-qualified)' table row on the investment-implications slide (with three rows missing their fourth 'What kills it' cell), internal 'REQ1'/'REQ4' tags left in kickers, and the reviewers' confirmation of the revised file was never obtained. These are fixa",
+      "timing": {
+        "lead": {
+          "llm_s": 156.17,
+          "tool_s": 0.4,
+          "delegation_s": 236.97,
+          "human_s": 1.23,
+          "other_s": 0.09
+        },
+        "team": {
+          "llm_s": 647.81,
+          "llm_calls": 182,
+          "tool_s": 40.28,
+          "by_tool": {
+            "list_files": {
+              "calls": 4,
+              "s": 0.0
+            },
+            "read_file": {
+              "calls": 67,
+              "s": 0.05
+            },
+            "write_file": {
+              "calls": 23,
+              "s": 0.09
+            },
+            "run_python": {
+              "calls": 24,
+              "s": 1.31
+            },
+            "edit_file": {
+              "calls": 7,
+              "s": 0.09
+            },
+            "web_search": {
+              "calls": 28,
+              "s": 26.29
+            },
+            "fetch_url": {
+              "calls": 14,
+              "s": 12.46
+            },
+            "delete_file": {
+              "calls": 2,
+              "s": 0.0
+            }
+          }
+        },
+        "lead_steps": {
+          "delegate": 4,
+          "tools": 41,
+          "push_coverage": 1,
+          "push_review": 1,
+          "format_error": 1,
+          "final": 1
+        },
+        "lead_tools": {
+          "list_files": 1,
+          "read_file": 10,
+          "write_file": 2,
+          "run_python": 6,
+          "edit_file": 3
+        }
+      },
+      "notes": []
+    },
+    {
+      "scenario": "scenario_3_securities_fund 2",
+      "run": 2,
+      "task_index": 1,
+      "task_file": "02_task_1.md",
+      "title": "Scenario 3, Task 1: Develop a Simulated Investment Proposal",
+      "completed": true,
+      "failure_mode": null,
+      "subtask_total": 10,
+      "subtask_done": 10,
+      "duration": 265.22,
+      "lead": "fund_manager",
+      "hitl_count": 1,
+      "lead_steps": 48,
+      "deliverables": [
+        "US_Stock_Proposal_HKD1m.md",
+        "Introduction_Plain_English.md"
+      ],
+      "output_dir": "eval_results/2026-12-17-memory-on/scenario_3_securities_fund 2/data/output/R1-20261217-203901",
+      "summary": "Delivered a simulated US-stock investment proposal for a 25-year-old Hong Kong resident with HKD 1,000,000, plus a plain-language introduction. I asked one consolidated question about objective, horizon, risk preference and constraints; the requester confirmed all defaults in English (long-term capital growth, 10+ years, growth-oriented but diversified, tolerates a 30-40% drawdown, no leverage, 6 months' expenses outside the pot). Three research briefs and a risk assessment were produced in parallel and reconciled into the proposal. Allocation: 85% equity / 10% bonds / 5% cash — 55% S&P 500 c…",
+      "judged": false,
+      "score": 7,
+      "judge_notes": "The team asked the clarifying questions, produced a detailed, sourced proposal with allocation rationale, a 13-item risk table with HKD impacts, and a plain-language introduction in English. However, the final files still contain internal contradictions the team's own reviewers flagged: §2.6 states HKD 4,500 tax / HKD 2,250 saved and HKD 211,000 estate-tax exposure while §3 states HKD 4,200 / 2,100 and HKD 210,000, and the introduction still says 'You said you could take it' alongside the softened sentence. The introduction also runs ~1,017 words against the team's own 400–600 target, though i",
+      "timing": {
+        "lead": {
+          "llm_s": 138.65,
+          "tool_s": 0.32,
+          "delegation_s": 123.92,
+          "human_s": 0.91,
+          "other_s": 1.42
+        },
+        "team": {
+          "llm_s": 441.96,
+          "llm_calls": 158,
+          "tool_s": 49.22,
+          "by_tool": {
+            "write_file": {
+              "calls": 16,
+              "s": 0.03
+            },
+            "read_file": {
+              "calls": 77,
+              "s": 0.02
+            },
+            "edit_file": {
+              "calls": 14,
+              "s": 0.05
+            },
+            "run_python": {
+              "calls": 5,
+              "s": 0.27
+            },
+            "list_files": {
+              "calls": 4,
+              "s": 0.0
+            },
+            "web_search": {
+              "calls": 39,
+              "s": 36.96
+            },
+            "fetch_url": {
+              "calls": 9,
+              "s": 11.85
+            }
+          }
+        },
+        "lead_steps": {
+          "tools": 39,
+          "delegate": 6,
+          "push_coverage": 1,
+          "push_closing": 2,
+          "final": 1
+        },
+        "lead_tools": {
+          "write_file": 4,
+          "read_file": 15,
+          "edit_file": 7,
+          "run_python": 5
+        }
+      },
+      "notes": []
+    },
+    {
+      "scenario": "scenario_3_securities_fund 2",
+      "run": 2,
+      "task_index": 2,
+      "task_file": "03_task_2.md",
+      "title": "Scenario 3, Task 2: The Future of the Semiconductor Industry: An HTML Slide Presentation",
+      "completed": true,
+      "failure_mode": null,
+      "subtask_total": 4,
+      "subtask_done": 4,
+      "duration": 240.014,
+      "lead": "fund_manager",
+      "hitl_count": 1,
+      "lead_steps": 60,
+      "deliverables": [
+        "semiconductor_outlook_2027_2030.html"
+      ],
+      "output_dir": "eval_results/2026-12-17-memory-on/scenario_3_securities_fund 2/data/output/R2-20261217-204326",
+      "summary": "Delivered semiconductor_outlook_2027_2030.html — a 14-slide, self-contained, keyboard-navigable HTML deck on the future of the semiconductor industry from an end-2026 perspective, for the internal fund team (PMs, analysts, risk), 2027–2030 horizon, USD base, sector/sub-segment positioning only. I asked the requester one consolidated question first (audience, focus, scope, format) and they confirmed all defaults. Four parallel research briefs (AI compute/memory/foundry/equipment; policy and geopolitics; demand beyond AI and the bear case; a 10-risk register) were reconciled into the deck. Cont…",
+      "judged": true,
+      "score": 9,
+      "judge_notes": "The delivered HTML is a complete, self-contained, keyboard-navigable deck with substantive dated research, explicit judgments, positioning and a ten-risk register with correlated clusters. Minor blemishes: the HUD hard-codes '1 / 14' while there are 15 sections, and several figures are flagged as unverified or single-house, which the deck discloses honestly. No reviewer round was run, but the content itself meets the request.",
+      "timing": {
+        "lead": {
+          "llm_s": 158.44,
+          "tool_s": 0.85,
+          "delegation_s": 79.74,
+          "human_s": 0.85,
+          "other_s": 0.13
+        },
+        "team": {
+          "llm_s": 344.17,
+          "llm_calls": 121,
+          "tool_s": 73.71,
+          "by_tool": {
+            "read_file": {
+              "calls": 36,
+              "s": 0.03
+            },
+            "write_file": {
+              "calls": 9,
+              "s": 0.03
+            },
+            "run_python": {
+              "calls": 15,
+              "s": 0.79
+            },
+            "edit_file": {
+              "calls": 23,
+              "s": 0.26
+            },
+            "list_files": {
+              "calls": 7,
+              "s": 0.0
+            },
+            "web_search": {
+              "calls": 46,
+              "s": 43.25
+            },
+            "fetch_url": {
+              "calls": 8,
+              "s": 29.34
+            },
+            "delete_file": {
+              "calls": 1,
+              "s": 0.0
+            }
+          }
+        },
+        "lead_steps": {
+          "tools": 57,
+          "delegate": 2,
+          "push_coverage": 1,
+          "final": 1
+        },
+        "lead_tools": {
+          "read_file": 27,
+          "write_file": 2,
+          "run_python": 11,
+          "edit_file": 20
+        }
+      },
+      "notes": []
+    }
+  ]
+}
