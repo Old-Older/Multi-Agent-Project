@@ -366,6 +366,22 @@ python -m mas.eval "testset/scenario_1_software_engineering 2" "testset/scenario
 
 **比较运行时请注意**：结果都是单次运行，评分的模型和跑团队的模型是同一个，差一分属于噪声。要得到干净的耗时，两套配置请一个接一个跑（我们当时是在同一台机器上同时跑的）。我们的结果和选默认配置的理由在 [`docs/report.md`](docs/report.md) §11（快速：请求 5/6，平均分 7.17，总共 31.5 分钟；完整：请求 5/6，平均分 6.17，总共 69.7 分钟），原始运行在 [`docs/runs/`](docs/runs/)。
 
+## Final 测试集
+
+Final 评测的 10 道题在 [`testset/final_exam/`](testset/final_exam/)。我们 midterm 抽到的是第 6 题 `06_retirement_withdrawals`。运行单题：
+
+```bash
+python -m mas.eval testset/final_exam/06_retirement_withdrawals --llm deepseek --judge --out eval_results/my-task6
+```
+
+依次运行全部 10 题：
+
+```bash
+python -m mas.eval testset/final_exam/[01]* --llm deepseek --judge --out eval_results/my-final-run
+```
+
+我们在 2026-12-18 用 DeepSeek 和默认的 fast 配置跑过一次：每题一次，各题单独启动，4 题并行；由模型扮演需求方，并由模型评分。10 个请求完成 9 个，8 个达到要求，平均分 8.5/10。其中 6 题由牵头者独自完成。分数来自模型评分，它不核对计算；我们第 6 题的交付物里有一个情景的结论是错的。交付物和对话记录作为测试结果另行提交。
+
 ## 文档
 
 | 文档 | 内容 |

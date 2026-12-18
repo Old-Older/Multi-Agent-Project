@@ -382,6 +382,22 @@ python -m mas.eval "testset/scenario_1_software_engineering 2" "testset/scenario
 
 **Notes for comparing runs**: results are single runs, graded by the same model that runs the team, so a one-point difference is noise. Run the two configurations one after the other if you want clean timings (we ran them at the same time on one machine). Our results and the reasons for the default are in [`docs/report.md`](docs/report.md) §11 (fast: 5/6 requests, mean score 7.17, 31.5 min in total; full: 5/6 requests, mean score 6.17, 69.7 min), and the raw runs are in [`docs/runs/`](docs/runs/).
 
+## Final exam dataset
+
+The ten tasks of the final evaluation dataset are in [`testset/final_exam/`](testset/final_exam/). Our mid-test question is task 6, `06_retirement_withdrawals`. To run one task:
+
+```bash
+python -m mas.eval testset/final_exam/06_retirement_withdrawals --llm deepseek --judge --out eval_results/my-task6
+```
+
+To run all ten, one after another:
+
+```bash
+python -m mas.eval testset/final_exam/[01]* --llm deepseek --judge --out eval_results/my-final-run
+```
+
+Our run (18 December 2026) used DeepSeek and the default fast configuration, one run per task, each task started separately and four at a time. A model played the requester and a model graded the output. 9 of 10 requests completed, 8 of 10 met their requirements, and the mean score was 8.5 out of 10. The lead worked alone on 6 of the 10 tasks. Scores are the model judge's and do not verify arithmetic; our task 6 deliverable contains a wrong conclusion about one case. The deliverables and dialogues are submitted separately as test results.
+
 ## Documentation
 
 | Document | What is in it |
